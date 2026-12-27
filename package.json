@@ -31,7 +31,7 @@
     "express-rate-limit": "^8.7.5",
     "pino": "^10.4.0",
     "pino-http": "^11.0.0",
-    "sanitize-html": "^2.18.2"
+    "sanitize-html": "^2.19.0"
   },
   "devDependencies": {
     "@cyclonedx/cyclonedx-npm": "^7.0.1",
