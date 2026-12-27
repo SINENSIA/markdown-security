@@ -4,6 +4,7 @@
 // those packages to CommonJS with @swc/jest. Node >=22.12.0 handles them
 // natively at runtime; this transform only exists for the test runner.
 module.exports = {
+  testPathIgnorePatterns: ['/node_modules/', '/\\.codex/'],
   transform: {
     '^.+\\.[cm]?js$': [
       '@swc/jest',

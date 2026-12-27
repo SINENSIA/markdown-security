@@ -6,6 +6,7 @@ npm-debug.log
 .env
 .env.*
 .claude
+.codex
 CLAUDE.md
 tests
 *.md
