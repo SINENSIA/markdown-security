@@ -3,6 +3,7 @@
 // chain). Jest's CommonJS runtime cannot evaluate `import` syntax, so transpile
 // those packages to CommonJS with @swc/jest. Node >=22.12.0 handles them
 // natively at runtime; this transform only exists for the test runner.
+// fast-check >=5 (and its pure-rand dependency) is ESM-only too.
 module.exports = {
   transform: {
     '^.+\\.[cm]?js$': [
@@ -11,6 +12,6 @@ module.exports = {
     ],
   },
   transformIgnorePatterns: [
-    '/node_modules/(?!(htmlparser2|domhandler|domutils|dom-serializer|domelementtype|entities)/)',
+    '/node_modules/(?!(htmlparser2|domhandler|domutils|dom-serializer|domelementtype|entities|fast-check|pure-rand)/)',
   ],
 };

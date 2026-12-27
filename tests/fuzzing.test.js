@@ -27,7 +27,7 @@ const bodyOnly = fc
 describe("Property-based fuzzing", () => {
   it("sanitized never contains dangerous tags", async () => {
     await fc.assert(
-      fc.asyncProperty(bodyOnly, async (markdown) => {
+      fc.property(bodyOnly, async (markdown) => {
         const res = await post(markdown);
         if (res.status !== 200) return;
         const lower = (res.body.sanitized || "").toLowerCase();
@@ -41,7 +41,7 @@ describe("Property-based fuzzing", () => {
 
   it("body sanitization is idempotent: sanitized output validates as safe", async () => {
     await fc.assert(
-      fc.asyncProperty(bodyOnly, async (markdown) => {
+      fc.property(bodyOnly, async (markdown) => {
         const first = await post(markdown);
         if (first.status !== 200) return;
         const sanitized = first.body.sanitized || "";
@@ -66,7 +66,7 @@ describe("Property-based fuzzing", () => {
       .map(([fm, body]) => `---\n${fm}\n---\n# ${body}`);
 
     await fc.assert(
-      fc.asyncProperty(fmInput, async (markdown) => {
+      fc.property(fmInput, async (markdown) => {
         const res = await post(markdown);
         if (res.status !== 200) return;
         const sanitized = res.body.sanitized || "";
@@ -93,7 +93,7 @@ describe("Property-based fuzzing", () => {
       );
 
     await fc.assert(
-      fc.asyncProperty(fmInput, async (markdown) => {
+      fc.property(fmInput, async (markdown) => {
         const res = await post(markdown);
         if (res.status !== 200) return;
         expect(res.body.safe).toBe(false);
