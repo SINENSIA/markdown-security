@@ -5,6 +5,7 @@
 // natively at runtime; this transform only exists for the test runner.
 // fast-check >=5 (and its pure-rand dependency) is ESM-only too.
 module.exports = {
+  testPathIgnorePatterns: ['/node_modules/', '/\\.codex/'],
   transform: {
     '^.+\\.[cm]?js$': [
       '@swc/jest',
